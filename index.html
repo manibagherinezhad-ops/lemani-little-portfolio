@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeMani</title>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 60px 20px;
+            background:
+                radial-gradient(ellipse at 15% 10%, #28204c 0%, transparent 45%),
+                radial-gradient(ellipse at 90% 80%, #142b46 0%, transparent 40%),
+                #090910;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body > br {
+            display: none;
+        }
+
+        h1 {
+            font-size: clamp(45px, 8vw, 100px);
+            font-weight: 800;
+            letter-spacing: -4px;
+            text-align: center;
+            margin: 50px auto 70px;
+            background: linear-gradient(135deg, #ffffff, #a89aff, #709bff);
+            background-clip: text;
+            color: transparent;
+        }
+
+        p {
+            width: 90%;
+            max-width: 1000px;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #aaaabb;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 35px;
+            margin: 24px auto;
+            transition: 0.4s;
+        }
+
+        p:hover {
+            color: #eeeeff;
+            background: rgba(139, 112, 255, 0.07);
+            border-color: rgba(139, 112, 255, 0.4);
+            transform: translateY(-4px);
+        }
+
+        button {
+            position: relative;
+            display: block;
+            width: 240px;
+            max-width: 90%;
+            height: 65px;
+            margin: 20px auto;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            background: linear-gradient(135deg, #7953e8, #4169e1);
+            color: white;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(105, 77, 230, 0.35);
+            transition: 0.4s;
+        }
+
+        button:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 15px 60px rgba(105, 77, 230, 0.6);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .popup {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 5, 15, 0.65);
+            backdrop-filter: blur(15px);
+            animation: fadeIn 0.4s ease both;
+        }
+
+        .mos {
+            position: relative;
+            width: 600px;
+            max-width: 100%;
+            min-height: 380px;
+            max-height: 90vh;
+            padding: 70px 30px;
+            overflow: auto;
+            background:
+                radial-gradient(ellipse at top left, #342252, transparent 65%),
+                radial-gradient(ellipse at bottom right, #182e52, transparent 60%),
+                #11111c;
+            border: 1px solid rgba(185, 165, 255, 0.25);
+            border-radius: 32px;
+            box-shadow:
+                0 30px 100px rgba(0, 0, 0, 0.6),
+                0 0 70px rgba(116, 80, 255, 0.15);
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: popupIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+            > span {
+                &:first-child {
+                    position: absolute;
+                    top: 20px;
+                    right: 20px;
+                    width: 42px;
+                    height: 42px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: rgba(255, 255, 255, 0.06);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 50%;
+                    color: #bbbbcc;
+                    font-size: 22px;
+                    cursor: pointer;
+                    transition: 0.3s;
+
+                    &:hover {
+                        background: #e85070;
+                        color: white;
+                        transform: rotate(90deg);
+                        border-color: transparent;
+                    }
+                }
+
+                &:last-child {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 22px;
+                    font-size: clamp(36px, 7vw, 65px);
+                    font-weight: 800;
+                    letter-spacing: -2px;
+                    line-height: 1.2;
+                    color: #eeeaff;
+
+                    &::before {
+                        content: "WELCOME TO MY UNIVERSE";
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 4px;
+                        line-height: 1.6;
+                        color: #ab96ff;
+                        background: rgba(171, 150, 255, 0.08);
+                        border: 1px solid rgba(171, 150, 255, 0.2);
+                        border-radius: 50px;
+                        padding: 10px 18px;
+                    }
+
+                    &::after {
+                        content: "UI/UX Designer & Front-End Developer";
+                        max-width: 340px;
+                        font-size: 16px;
+                        font-weight: 400;
+                        letter-spacing: 0.5px;
+                        line-height: 1.8;
+                        color: #aaa9bd;
+                    }
+                }
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        ::selection {
+            background: #7953e8;
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090910;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #453663;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+                margin: 40px auto;
+            }
+
+            p {
+                width: 100%;
+                padding: 24px;
+                font-size: 15px;
+            }
+
+            .mos {
+                min-height: 340px;
+                border-radius: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="popup">
+        <div class="page" onclick="$basteh()"></div>
+        <div class="mos">
+            <span onclick="$basteh()">X</span>
+            <span>I'm LeMani.</span>
+        </div>
+    </div>
+
+    <button onclick="$baz()">LeMani?</button>
+
+    <h1>Who Is LeMani?</h1><br>
+
+    <p>
+        I'm Mani, also known as LeMani. I'm a UI/UX Designer and Front-End
+        Developer with an academic background in Computer Science.
+        My work brings together visual design, programming, and curiosity
+        about how people interact with technology. I enjoy building digital
+        experiences that are distinctive, intuitive, and purposeful.
+    </p><br>
+
+    <p>
+        I'm currently pursuing a Master's degree in Computer Science,
+        specializing in Soft Computing and Artificial Intelligence.
+        My academic interests include Machine Learning, Fuzzy Logic,
+        intelligent systems, and computational problem-solving.
+        Studying these subjects gives me a different perspective on
+        the technology behind the interfaces I design.
+    </p><br>
+
+    <p>
+        As a UI/UX Designer, I pay close attention to typography, visual
+        hierarchy, color, motion, and interaction. I believe a beautiful
+        interface should also be easy to understand and enjoyable to use.
+        Every design decision should have a reason beyond appearance.
+    </p><br>
+
+    <p>
+        Front-end development is where my designs become functional.
+        I work with HTML, CSS, and JavaScript to create responsive
+        layouts, interactive components, custom animations, and modern
+        web experiences. I'm particularly interested in scroll-driven
+        interactions and creative approaches to web design.
+    </p><br>
+
+    <p>
+        Artificial Intelligence is another important part of my journey.
+        I'm interested in Machine Learning, SQL, Web Scraping, and Data
+        Processing. I enjoy exploring how mathematical concepts and
+        computational methods can be applied to practical problems.
+    </p><br>
+
+    <p>
+        My work includes academic platforms, association websites,
+        dashboard interfaces, and e-commerce experiences.
+        Each project introduces a different challenge, whether it involves
+        organizing complex information, improving usability, or creating
+        a stronger visual identity for a digital product.
+    </p><br>
+
+    <p>
+        Beyond design and development, I'm actively involved in academic
+        communities and collaborative projects. Working with scientific
+        associations and research-oriented teams has given me opportunities
+        to explore ideas outside my own field and contribute to projects
+        that bring students and technology together.
+    </p><br>
+
+    <p>
+        LeMani represents my personal approach to technology and creativity.
+        I'm constantly experimenting, learning, and refining my skills.
+        What interests me most is the space where design, computer science,
+        and artificial intelligence meet. That's where I want to keep
+        building, exploring, and creating.
+    </p>
+
+</body>
+
+<script>
+    function $basteh(){
+        document.querySelector('.popup').style.display = 'none'
+    }
+    function $baz(){
+        document.querySelector('.popup').style.display = 'flex'
+    }
+</script>
+
+</html>
